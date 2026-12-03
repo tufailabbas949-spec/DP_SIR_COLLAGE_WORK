@@ -1,5 +1,7 @@
 import React from 'react'
 import {useState,useEffect,useRef} from 'react'
+import { Card } from './components/Card';
+import { UserProvider } from './context/Usercontext';
 function App() {
 const inputRef = useRef(null);
 const handleFocus = () => {
@@ -14,6 +16,11 @@ const [email, setEmail] = useState(()=>{
 const [password, setPassword] = useState(()=>{
   return localStorage.getItem('password') || '';
 });
+const [user, setUser] = useState({
+  name: name,
+  email: email,
+  password: password
+});
 useEffect(() => {
   localStorage.setItem('name', name);
   localStorage.setItem('email', email);
@@ -25,6 +32,7 @@ const handleSubmit = (e) => {
 };
   return (
     <>
+    <UserProvider value={{ user, setUser }}>
       <h1 className='text-center bg-red-500 font-bold'>form enter your details</h1>
       <form className='flex flex-col items-center justify-center mt-10' onSubmit={(e) => handleSubmit(e)}>
         <input value={name} ref={inputRef} onChange={(e) => setName(e.target.value)}
@@ -45,6 +53,8 @@ const handleSubmit = (e) => {
         <p>Email: {email}</p>
         <p>Password: {password}</p>
       </div>
+      <Card />
+      </UserProvider>
     </>
   )
 }

@@ -1,5 +1,6 @@
 import React from 'react'
 import { Card } from '../components/productcord/procard';
+import { Catagory_com } from '../components/catagory/Catagory_com.jsx';
 const products = [
   {
     id: 1,
@@ -1420,11 +1421,70 @@ const products = [
     price: 20899
   }
 ];
+const catagorys =  [
+  {
+    id: 1,
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaRRZlEG3UhwLgi1QDn6l1YmSRj5MB2JbfDB5w9KcWDg&s",
+    category: "Phone"
+  },
+  {
+    id: 2,
+    img: "https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/b00-Surface-Laptop-Intel-8Ed-HD-Front?wid=512&hei=414&qlt=90&extendN=0.1%2C0.1%2C0.1%2C0.1&fmt=jpg",
+    category: "Laptop"
+  },
+  {
+    id: 3,
+    img: "https://adn-static1.nykaa.com/nykdesignstudio-images/pub/media/catalog/product/a/d/ad22b92Nike-HQ2197-600_1.jpg?rnd=20200526195200&tr=w-1536",
+    category: "Shoes"
+  },
+  {
+    id: 4,
+    img: "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/watch-card-40-se-202603_FMT_WHH?wid=508&hei=472&fmt=p-jpg&qlt=95&.v=dFQyNjEycitpbFBFNXA5RHpaQjc1a2YwVXZvYWdoa2NXQndKNFdmSlMzdWZaQno4VzdyOTRhQU93VEhhWjgvSHg4ZHpEbm5XWGdaM3BiNVRDaG55Uk9OM1JTVGtKUFFWc0NQZFFxTkdlYUJBU25Ob2N5dVQyQmxkN0IyWWVHdW0",
+    category: "Watch"
+  },
+  {
+    id: 5,
+    img: "https://images.philips.com/is/image/philipsconsumer/491e2dd5e0d1466f8ee5b0cd010451ae?wid=700&hei=700&$pnglarge$",
+    category: "Headphones"
+  },
+  {
+    id: 6,
+    img: "https://image.hm.com/assets/hm/fc/73/fc73d98f460b4cb16ae6ec4058b68d9752285fec.jpg?imwidth=2160",
+    category: "T-Shirt"
+  },
+  {
+    id: 7,
+    img: "https://images.jdmagicbox.com/quickquotes/images_main/sara-30-liters-polyester-black-school-bag-black-178207114-ksaft.jpg",
+    category: "Bag"
+  },
+  {
+    id: 8,
+    img: "https://w0.peakpx.com/wallpaper/827/782/HD-wallpaper-wow-camra-nikon.jpg",
+    category: "Camera"
+  },
+  {
+    id: 9,
+    img: "https://m.media-amazon.com/images/I/71TYTXwcniL.jpg",
+    category: "Keyboard"
+  },
+  {
+    id: 10,
+    img: "https://m.media-amazon.com/images/I/713TUYjagQL.jpg",
+    category: "Speaker"
+  }
+];
 export const Products = () => {
   return (
-   <>
-      
-
+   <> 
+    <div className='flex gap-10 flex-wrap justify-center p-3 items-center  text-center'> 
+    {
+      catagorys.map((categoty) =>(
+      <div key={categoty.id} >
+        <Catagory_com  img={categoty.img} title={categoty.category}/>
+      </div>
+      ))
+    }
+    </div>
      <div className="flex  flex-wrap gap-8 h-screen p-2  align-center justify-center">
         {
          products.map((product)=>{
