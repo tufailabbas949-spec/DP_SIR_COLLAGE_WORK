@@ -2,7 +2,7 @@ import React from 'react'
 
 export const Card = ({ img, title, description, price }) => {
   return (
-    <div className='bg-red-400 h-90 w-78 p-4 flex flex-col gap-2'>
+    <div className='bg-gray-300 h-90 w-78 p-4 flex flex-col gap-2'>
       <img src={img}
         alt="product image" />
       <div>{title}</div>
